@@ -1,11 +1,6 @@
 I will include a video demonstrating this project's functionality on my end in the project files titled "video_example". 
 
-Author: Christopher Becker (cbecker@uoregon.edu) 
-
-Duck ID: 951898825 
-
-Repo: https://github.com/UO-CS322/project-6-rest-chrisbecker95.git 
-
+Author: Christopher Becker (chrisbecker1206@gmail.com) 
 
 Description: A simple flask app that uses docker, mongodb, flask, and restfulAPIs. 
 
