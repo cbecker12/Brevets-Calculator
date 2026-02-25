@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  brevets:
+    build:
+      context: ./brevets
+      dockerfile: Dockerfile
+    command: python -u app.py
+    ports:
+      - "5005:5005" # Expose the Flask application on localhost:5000
+    environment:
+      - FLASK_ENV=development
+      - MONGO_URI=mongodb://mongo:27017 # Connect to MongoDB service
+    depends_on:
+      - mongo
+    networks:
+      - app_network
+
+  list_api:
+    build:
+      context: ./list_api
+      dockerfile: Dockerfile
+    command: python -u app.py
+    ports:
+      - "5001:5000" # Expose the RESTful API service on localhost:5001
+    environment:
+      - FLASK_ENV=development
+      - MONGO_URI=mongodb://mongo:27017
+    depends_on:
+      - mongo
+    networks:
+      - app_network
+
+  mongo:
+    image: mongo:5.0
+    container_name: mongodb
+    ports:
+      - "27017:27017" # Expose MongoDB on localhost
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge
+
+volumes:
+  mongo_data:
